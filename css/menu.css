@@ -6,6 +6,19 @@
   height: 32px;
 }
 
+.header-light .logo {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.header-light .logo img {
+  height: 32px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .header-light .logo,
 .header-light .logo img {
   height: 32px;
@@ -45,6 +58,24 @@
   padding: 0;
 }
 /* Light header for white background pages */
+.header-light .header-inner {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.header-light nav {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.header-light nav a,
+.header-light .cart-icon {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
 .header-light {
   position: relative;
   background: white;
