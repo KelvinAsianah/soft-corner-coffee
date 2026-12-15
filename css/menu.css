@@ -532,3 +532,93 @@ footer {
     margin-bottom: 20px;
   }
 }
+/* ===== FORCE FOOTER STYLES ON MENU PAGE ===== */
+footer {
+  background: #fafafa !important;
+  padding: 60px 0 40px !important;
+  border-top: 1px solid #eee !important;
+  margin-top: auto !important;
+}
+
+footer .footer-inner {
+  display: grid !important;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr !important;
+  gap: 40px !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding: 0 32px !important;
+}
+
+footer .newsletter h3 {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  margin-bottom: 18px !important;
+  color: #1a1a1a !important;
+}
+
+footer .newsletter-form {
+  display: flex !important;
+  border: 1.5px solid #1a1a1a !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  max-width: 340px !important;
+  margin-bottom: 12px !important;
+}
+
+footer .newsletter-form input {
+  flex: 1 !important;
+  border: none !important;
+  padding: 14px 20px !important;
+  font-size: 15px !important;
+  outline: none !important;
+  background: transparent !important;
+}
+
+footer .newsletter-form button {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 20px !important;
+  cursor: pointer !important;
+  font-size: 18px !important;
+}
+
+footer .newsletter small {
+  font-size: 12px !important;
+  opacity: 0.6 !important;
+  line-height: 1.4 !important;
+  color: #1a1a1a !important;
+}
+
+footer .footer-col h4 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  margin-bottom: 18px !important;
+  color: #1a1a1a !important;
+}
+
+footer .footer-col a {
+  display: block !important;
+  font-size: 14px !important;
+  opacity: 0.75 !important;
+  margin-bottom: 10px !important;
+  color: #1a1a1a !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s !important;
+}
+
+footer .footer-col a:hover {
+  opacity: 1 !important;
+}
+
+/* Responsive footer */
+@media (max-width: 900px) {
+  footer .footer-inner {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 600px) {
+  footer .footer-inner {
+    grid-template-columns: 1fr !important;
+  }
+}
