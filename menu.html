@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu – soft corner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header-light">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="images/softcorner_logo.png" alt="Soft Corner">
+      </a>
+
+      <nav>
+        <a href="menu.html">Menu</a>
+        <a href="find-us.html">Find Us</a>
+        <a href="the-story.html">The story</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html" class="cart-icon" title="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== MENU PAGE ========== -->
+  <main class="menu-page">
+    <div class="container menu-layout">
+
+      <!-- LEFT: Menu Content -->
+      <div class="menu-content">
+
+        <!-- Coffee & Espresso -->
+        <div class="menu-category">
+          <h2>Coffee & Espresso</h2>
+          <div class="menu-items">
+            <div class="menu-column">
+              <p>Espresso</p>
+              <p>Americano</p>
+              <p>Cappuccino</p>
+            </div>
+            <div class="menu-column">
+              <p>Latte</p>
+              <p>Mocha</p>
+              <p>Flat White</p>
+            </div>
+            <div class="menu-column">
+              <p>Drip Coffee</p>
+              <p>Cold Brew</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tea & Matcha -->
+        <div class="menu-category">
+          <h2>Tea & Matcha</h2>
+          <div class="menu-items">
+            <div class="menu-column">
+              <p>Matcha Latte</p>
+              <p>Chai Latte</p>
+              <p>Green Tea</p>
+            </div>
+            <div class="menu-column">
+              <p>Herbal Tea</p>
+              <p>Black Tea</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature drinks -->
+        <div class="menu-category">
+          <h2>Signature drinks</h2>
+          <div class="menu-items">
+            <div class="menu-column">
+              <p>Brown Sugar Oat Latte</p>
+              <p>Honey Lavender Latte</p>
+              <p>Vanilla Bean Latte</p>
+            </div>
+            <div class="menu-column">
+              <p>Cinnamon Latte</p>
+              <p>Seasonal Signature</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seasonal -->
+        <div class="menu-category">
+          <h2>Seasonal</h2>
+          <div class="menu-items">
+            <div class="menu-column">
+              <p>Pumpkin Spice Latte</p>
+              <p>Maple Oat Latte</p>
+              <p>Apple Cinnamon Tea</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food -->
+        <div class="menu-category">
+          <h2>Food</h2>
+          <div class="menu-items">
+            <div class="menu-column">
+              <p>Cinnamon Croissant</p>
+              <p>Butter Croissant</p>
+              <p>Blueberry Muffin</p>
+            </div>
+            <div class="menu-column">
+              <p>Chocolate Chip Cookie</p>
+              <p>Avocado Toast</p>
+              <p>Breakfast Sandwich</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== ORDER SUMMARY ========== -->
+  <section class="order-summary">
+    <div class="container">
+      <h2>Order Summary</h2>
+
+      <div id="orderItems">
+        <div id="emptyOrder" class="empty-order">
+          <p>Choose an item from the menu to get started</p>
+          <div class="bag-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-footer" id="orderFooter" style="display: none;">
+        <div class="subtotal">
+          <span>Subtotal</span>
+          <strong id="subtotalPrice">$0.00</strong>
+        </div>
+        <button class="checkout-btn">Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ITEM DRAWER ========== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <div class="item-drawer" id="itemDrawer">
+    <button class="drawer-close" id="drawerClose">×</button>
+
+    <div class="drawer-image">
+      <img src="images/pumpkin spice latte.jpg" alt="Pumpkin Spice Latte" id="drawerImg">
+    </div>
+
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">Pumpkin Spice Latte</h2>
+        <div class="temperature" id="tempOptions">
+          <label>
+            <input type="radio" name="temp" value="hot" checked> Hot
+          </label>
+          <label>
+            <input type="radio" name="temp" value="iced"> Iced
+          </label>
+        </div>
+      </div>
+
+      <p class="drawer-description" id="drawerDesc">
+        Espresso, steamed milk, and house-made pumpkin spice come together with warm notes of cinnamon, nutmeg, and vanilla. Finished with a soft layer of foam for a cozy taste of fall.
+      </p>
+
+      <div class="size-options" id="sizeOptions">
+        <label>
+          <input type="radio" name="size" value="regular" data-price="6.50" checked> Regular $6.50
+        </label>
+        <label>
+          <input type="radio" name="size" value="large" data-price="8.50"> Large $8.50
+        </label>
+      </div>
+
+      <div class="drawer-actions">
+        <div class="quantity">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span id="qtyValue">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+        <button class="add-to-order" id="addToOrder">Add to Order | $6.50</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="newsletter">
+        <h3>Join our newsletter</h3>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">→</button>
+        </form>
+        <small>By signing up, you agree to receive marketing emails from soft corner coffee. Unsubscribe anytime. Learn More</small>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="shop.html">Shop</a>
+        <a href="#">Rewards</a>
+        <a href="find-us.html">Find us</a>
+        <a href="the-story.html">About us</a>
+        <a href="menu.html">Menu</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Centre</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Press</a>
+        <a href="#">Your Privacy Choices</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Socials</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Tiktok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // ===== MENU DATA =====
+  const menuData = {
+    "Espresso": {
+      desc: "A rich and bold shot of espresso.",
+      price: 3.50,
+      largePrice: 4.50,
+      hotImage: "images/espresso.jpg",
+      icedImage: "images/iced espresso.jpg"
+    },
+    "Americano": {
+      desc: "Espresso diluted with hot water for a smooth, clean cup.",
+      price: 4.00,
+      largePrice: 5.00,
+      hotImage: "images/americano.jpg",
+      icedImage: "images/iced americano.jpg"
+    },
+    "Cappuccino": {
+      desc: "Espresso with steamed milk and a thick layer of foam.",
+      price: 5.00,
+      largePrice: 6.00,
+      hotImage: "images/cappuccino.jpg",
+      icedImage: "images/iced cappuccino.jpg"
+    },
+    "Latte": {
+      desc: "Smooth espresso with steamed milk.",
+      price: 5.00,
+      largePrice: 6.00,
+      hotImage: "images/latte.jpg",
+      icedImage: "images/iced latte.jpg"
+    },
+    "Mocha": {
+      desc: "Espresso, chocolate, and steamed milk.",
+      price: 5.50,
+      largePrice: 6.50,
+      hotImage: "images/mocha.jpg",
+      icedImage: "images/iced mocha.jpg"
+    },
+    "Flat White": {
+      desc: "Espresso with silky microfoam milk.",
+      price: 5.25,
+      largePrice: 6.25,
+      hotImage: "images/flat white.jpg",
+      icedImage: "images/iced flat white.jpg"
+    },
+    "Drip Coffee": {
+      desc: "Classic freshly brewed coffee.",
+      price: 3.75,
+      largePrice: 4.50,
+      hotImage: "images/drip coffee.jpg",
+      icedImage: "images/iced drip coffee.jpg"
+    },
+    "Cold Brew": {
+      desc: "Smooth, slow-steeped cold brew coffee.",
+      price: 5.00,
+      largePrice: 6.00,
+      hotImage: "images/cold brew.jpg",
+      icedImage: "images/iced cold brew.jpg"
+    },
+    "Matcha Latte": {
+      desc: "Smooth, vibrant matcha blended with creamy steamed milk for a naturally earthy flavor and a delicate touch of sweetness.",
+      price: 5.75,
+      largePrice: 6.75,
+      hotImage: "images/matcha latte.jpg",
+      icedImage: "images/iced matcha.jpg"
+    },
+    "Chai Latte": {
+      desc: "Spiced chai with steamed milk.",
+      price: 5.25,
+      largePrice: 6.25,
+      hotImage: "images/chai latte.jpg",
+      icedImage: "images/iced chai latte.jpg"
+    },
+    "Green Tea": {
+      desc: "A light and refreshing green tea with delicate grassy notes.",
+      price: 3.75,
+      largePrice: 4.50,
+      hotImage: "images/green tea.jpg",
+      icedImage: "images/iced green tea.jpg"
+    },
+    "Herbal Tea": {
+      desc: "A calming caffeine-free herbal blend.",
+      price: 3.75,
+      largePrice: 4.50,
+      hotImage: "images/herbal tea.jpg",
+      icedImage: "images/iced herbal tea.jpg"
+    },
+    "Black Tea": {
+      desc: "A classic full-bodied black tea with rich, bold flavor.",
+      price: 3.75,
+      largePrice: 4.50,
+      hotImage: "images/black tea.jpg",
+      icedImage: "images/iced black tea.jpg"
+    },
+    "Honey Lavender Latte": {
+      desc: "Espresso and steamed milk infused with floral lavender and a touch of honey for a soft, aromatic sweetness.",
+      price: 6.25,
+      largePrice: 7.25,
+      hotImage: "images/honey lavender latte.jpg",
+      icedImage: "images/iced honey lavender latte.jpg"
+    },
+    "Vanilla Bean Latte": {
+      desc: "Smooth espresso and steamed milk with real vanilla bean for a naturally sweet and creamy flavor.",
+      price: 5.75,
+      largePrice: 6.75,
+      hotImage: "images/vanilla latte.jpg",
+      icedImage: "images/iced vanilla latte.jpg"
+    },
+    "Cinnamon Latte": {
+      desc: "Espresso and steamed milk with warm cinnamon for a cozy, spiced finish.",
+      price: 5.75,
+      largePrice: 6.75,
+      hotImage: "images/cinnamon latte.jpg",
+      icedImage: "images/iced cinnamon latte.jpg"
+    },
+    "Seasonal Signature": {
+      desc: "Our rotating seasonal specialty drink, crafted with limited-time flavors.",
+      price: 6.50,
+      largePrice: 7.50,
+      hotImage: "images/seasonal signature.jpg",
+      icedImage: "images/iced seasonal signature.jpg"
+    },
+    "Pumpkin Spice Latte": {
+      desc: "Espresso, steamed milk, and house-made pumpkin spice come together with warm notes of cinnamon, nutmeg, and vanilla. Finished with a soft layer of foam for a cozy taste of fall.",
+      price: 6.50,
+      largePrice: 7.50,
+      hotImage: "images/pumpkin spice latte.jpg",
+      icedImage: "images/iced pumpkin spice latte.jpg"
+    },
+    "Brown Sugar Oat Latte": {
+      desc: "Rich espresso combined with creamy oat milk and brown sugar for a smooth, naturally sweet flavor.",
+      price: 6.25,
+      largePrice: 7.25,
+      hotImage: "images/brown sugar oat latte.jpg",
+      icedImage: "images/iced brown sugar oat latte.jpg"
+    },
+    "Maple Oat Latte": {
+      desc: "Espresso and creamy oat milk sweetened with rich maple for a smooth, comforting flavor.",
+      price: 6.25,
+      largePrice: 7.25,
+      hotImage: "images/maple oat latte.jpg",
+      icedImage: "images/iced maple oat latte.jpg"
+    },
+    "Apple Cinnamon Tea": {
+      desc: "A soothing blend of apple and warm cinnamon with a naturally sweet, fruity flavor.",
+      price: 4.75,
+      largePrice: 5.50,
+      hotImage: "images/apple cinnamon tea.jpg",
+      icedImage: "images/iced apple cinnamon tea.jpg"
+    },
+    "Cinnamon Croissant": {
+      desc: "Buttery croissant with a cinnamon swirl.",
+      price: 4.50,
+      largePrice: 4.50,
+      hotImage: "images/cinnamon croissant.jpg",
+      icedImage: "images/cinnamon croissant.jpg"
+    },
+    "Butter Croissant": {
+      desc: "Classic flaky, buttery croissant baked fresh.",
+      price: 4.00,
+      largePrice: 4.00,
+      hotImage: "images/butter croissant.jpg",
+      icedImage: "images/butter croissant.jpg"
+    },
+    "Blueberry Muffin": {
+      desc: "Soft muffin filled with sweet blueberries.",
+      price: 3.75,
+      largePrice: 3.75,
+      hotImage: "images/blueberry muffin.jpg",
+      icedImage: "images/blueberry muffin.jpg"
+    },
+    "Chocolate Chip Cookie": {
+      desc: "A soft and chewy cookie loaded with chocolate chips.",
+      price: 3.50,
+      largePrice: 3.50,
+      hotImage: "images/chocolate chip cookie.jpg",
+      icedImage: "images/chocolate chip cookie.jpg"
+    },
+    "Avocado Toast": {
+      desc: "Toasted sourdough topped with fresh avocado, olive oil, and a pinch of sea salt.",
+      price: 7.50,
+      largePrice: 7.50,
+      hotImage: "images/avocado toast.jpg",
+      icedImage: "images/avocado toast.jpg"
+    },
+    "Breakfast Sandwich": {
+      desc: "Egg, cheese, and your choice of filling on a toasted bun.",
+      price: 8.00,
+      largePrice: 8.00,
+      hotImage: "images/breakfast sandwich.jpg",
+      icedImage: "images/breakfast sandwich.jpg"
+    }
+  };
+
+  const foodItems = [
+    "Cinnamon Croissant",
+    "Butter Croissant",
+    "Blueberry Muffin",
+    "Chocolate Chip Cookie",
+    "Avocado Toast",
+    "Breakfast Sandwich"
+  ];
+
+  const noTempItems = [
+    "Cold Brew",
+    "Seasonal Signature",
+    ...foodItems
+  ];
+
+  // ===== STATE =====
+  let cart = [];
+  let currentItem = null;
+  let quantity = 1;
+  let currentTemp = "hot";
+  let currentSize = "regular";
+  let currentPrice = 0;
+
+  // ===== ELEMENTS =====
+  const overlay = document.getElementById('drawerOverlay');
+  const drawer = document.getElementById('itemDrawer');
+  const closeBtn = document.getElementById('drawerClose');
+  const title = document.getElementById('drawerTitle');
+  const desc = document.getElementById('drawerDesc');
+  const drawerImg = document.getElementById('drawerImg');
+  const qtyValue = document.getElementById('qtyValue');
+  const addToOrderBtn = document.getElementById('addToOrder');
+  const orderItemsContainer = document.getElementById('orderItems');
+  const emptyOrder = document.getElementById('emptyOrder');
+  const orderFooter = document.getElementById('orderFooter');
+  const subtotalPrice = document.getElementById('subtotalPrice');
+
+  // ===== OPEN DRAWER =====
+  document.querySelectorAll('.menu-column p').forEach(item => {
+    item.addEventListener('click', () => {
+      const name = item.textContent.trim();
+      currentItem = name;
+      quantity = 1;
+      currentTemp = "hot";
+      currentSize = "regular";
+      qtyValue.textContent = quantity;
+
+      title.textContent = name;
+
+      const isFood = foodItems.includes(name);
+      const hideTemp = noTempItems.includes(name);
+
+      document.getElementById('tempOptions').style.display = hideTemp ? 'none' : 'flex';
+      document.getElementById('sizeOptions').style.display = isFood ? 'none' : 'block';
+
+      const hotRadio = document.querySelector('input[name="temp"][value="hot"]');
+      const regularRadio = document.querySelector('input[name="size"][value="regular"]');
+      if (hotRadio) hotRadio.checked = true;
+      if (regularRadio) regularRadio.checked = true;
+
+      if (menuData[name]) {
+        desc.textContent = menuData[name].desc;
+        drawerImg.src = menuData[name].hotImage;
+        drawerImg.alt = name;
+
+        currentPrice = menuData[name].price;
+
+        if (!isFood) {
+          const regularInput = document.querySelector('input[name="size"][value="regular"]');
+          const largeInput = document.querySelector('input[name="size"][value="large"]');
+
+          if (regularInput && largeInput) {
+            regularInput.parentElement.innerHTML = 
+              `<input type="radio" name="size" value="regular" data-price="${menuData[name].price}" checked> Regular $${menuData[name].price.toFixed(2)}`;
+            
+            largeInput.parentElement.innerHTML = 
+              `<input type="radio" name="size" value="large" data-price="${menuData[name].largePrice}"> Large $${menuData[name].largePrice.toFixed(2)}`;
+
+            bindSizeListeners();
+          }
+        }
+
+        updateAddButtonPrice();
+      } else {
+        desc.textContent = "Delicious item made with care at Soft Corner.";
+        drawerImg.src = "images/pumpkin spice latte.jpg";
+        currentPrice = 0;
+        addToOrderBtn.textContent = "Add to Order";
+      }
+
+      overlay.classList.add('active');
+      drawer.classList.add('active');
+    });
+  });
+
+  // ===== SWITCH IMAGE WHEN HOT / ICED CHANGES =====
+  document.querySelectorAll('input[name="temp"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (!currentItem || !menuData[currentItem]) return;
+
+      currentTemp = radio.value;
+
+      const newSrc = radio.value === "iced"
+        ? (menuData[currentItem].icedImage || menuData[currentItem].hotImage)
+        : menuData[currentItem].hotImage;
+
+      drawerImg.classList.add('drawer-img-fade');
+
+      setTimeout(() => {
+        drawerImg.src = newSrc;
+        drawerImg.classList.remove('drawer-img-fade');
+      }, 200);
+    });
+  });
+
+  // ===== SIZE CHANGE =====
+  function bindSizeListeners() {
+    document.querySelectorAll('input[name="size"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        currentSize = radio.value;
+        currentPrice = parseFloat(radio.dataset.price);
+        updateAddButtonPrice();
+      });
+    });
+  }
+
+  bindSizeListeners();
+
+  // ===== QUANTITY =====
+  document.getElementById('qtyPlus').addEventListener('click', () => {
+    quantity++;
+    qtyValue.textContent = quantity;
+    updateAddButtonPrice();
+  });
+
+  document.getElementById('qtyMinus').addEventListener('click', () => {
+    if (quantity > 1) {
+      quantity--;
+      qtyValue.textContent = quantity;
+      updateAddButtonPrice();
+    }
+  });
+
+  function updateAddButtonPrice() {
+    const total = (currentPrice * quantity).toFixed(2);
+    addToOrderBtn.textContent = `Add to Order | $${total}`;
+  }
+
+  // ===== ADD TO ORDER =====
+  addToOrderBtn.addEventListener('click', () => {
+    if (!currentItem) return;
+
+    const data = menuData[currentItem] || {
+      price: 0,
+      hotImage: "images/pumpkin spice latte.jpg"
+    };
+
+    const imageToUse = currentTemp === "iced" 
+      ? (data.icedImage || data.hotImage) 
+      : data.hotImage;
+
+    const isFood = foodItems.includes(currentItem);
+    const hideTemp = noTempItems.includes(currentItem);
+
+    let itemName = currentItem;
+
+    if (!hideTemp) {
+      itemName += currentTemp === "iced" ? " (Iced)" : " (Hot)";
+    }
+
+    if (!isFood) {
+      const sizeLabel = currentSize === "large" ? "Large" : "Regular";
+      itemName += ` - ${sizeLabel}`;
+    }
+
+    // Combine identical items
+    const existingIndex = cart.findIndex(item => 
+      item.name === itemName && item.price === currentPrice
+    );
+
+    if (existingIndex !== -1) {
+      cart[existingIndex].quantity += quantity;
+    } else {
+      cart.push({
+        id: Date.now(),
+        name: itemName,
+        price: currentPrice,
+        quantity: quantity,
+        image: imageToUse
+      });
+    }
+
+    renderCart();
+    closeDrawer();
+
+    setTimeout(() => {
+      const orderSection = document.querySelector('.order-summary');
+      if (orderSection) {
+        orderSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 300);
+  });
+
+  // ===== RENDER CART =====
+  function renderCart() {
+    const existingItems = orderItemsContainer.querySelectorAll('.order-item');
+    existingItems.forEach(el => el.remove());
+
+    if (cart.length === 0) {
+      emptyOrder.style.display = 'block';
+      orderFooter.style.display = 'none';
+      return;
+    }
+
+    emptyOrder.style.display = 'none';
+    orderFooter.style.display = 'flex';
+
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+      const lineTotal = item.price * item.quantity;
+      subtotal += lineTotal;
+
+      const div = document.createElement('div');
+      div.className = 'order-item';
+      div.innerHTML = `
+        <div class="order-item-number">${index + 1}</div>
+        <div class="order-item-image">
+          <img src="${item.image}" alt="${item.name}">
+        </div>
+        <div class="order-item-details">
+          <h4>${item.name} (${item.quantity})</h4>
+          <div class="order-item-actions">
+            <button class="remove-btn" data-id="${item.id}">Remove</button>
+          </div>
+          <div class="order-item-price">$${lineTotal.toFixed(2)}</div>
+        </div>
+      `;
+      orderItemsContainer.appendChild(div);
+    });
+
+    subtotalPrice.textContent = `$${subtotal.toFixed(2)}`;
+
+    document.querySelectorAll('.remove-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.id);
+        cart = cart.filter(item => item.id !== id);
+        renderCart();
+      });
+    });
+  }
+
+  // ===== CLOSE DRAWER =====
+  function closeDrawer() {
+    overlay.classList.remove('active');
+    drawer.classList.remove('active');
+  }
+
+  closeBtn.addEventListener('click', closeDrawer);
+  overlay.addEventListener('click', closeDrawer);
+
+  renderCart();
+
+  // ===== OPEN DRAWER FROM HOMEPAGE =====
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const itemName = params.get('item');
+
+    if (itemName) {
+      const menuItems = document.querySelectorAll('.menu-column p');
+      menuItems.forEach(item => {
+        if (item.textContent.trim() === itemName) {
+          item.click();
+        }
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

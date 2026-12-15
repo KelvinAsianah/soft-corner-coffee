@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>soft corner</title>
+  <link rel="stylesheet" href="style.css">  
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/soft corner white logo.png" alt="Soft Corner">
+    </a>
+
+    <nav>
+      <a href="menu.html">Menu</a>
+      <a href="find-us.html">Find Us</a>
+      <a href="the-story.html">The story</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" class="cart-icon" title="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <img src="images/hero image.jpg" alt="" class="hero-bg">
+    <div class="hero-content">
+      <h1>Find your corner</h1>
+      <p>Coffee, light and a corner that feels like yours.</p>
+      <div class="hero-buttons">
+        <a href="menu.html" class="btn">View Menu</a>
+        <a href="find-us.html" class="btn">Find Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURED ========== -->
+<section class="section">
+  <div class="container featured">
+    <div class="featured-left">
+      <div class="arrows">
+        <button class="arrow-btn" id="prevBtn" aria-label="Previous">←</button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Next">→</button>
+      </div>
+      <h2>Featured at<br>soft corner</h2>
+      <h3 id="featuredTitle">Pumpkin Spice Latte</h3>
+      <p id="featuredDesc">Espresso, steamed milk, and house-made pumpkin spice come together with warm notes of cinnamon, nutmeg, and vanilla. Finished with a soft layer of foam for a cozy taste of fall.</p>
+      <a href="#" class="btn" id="viewItemBtn">View this item</a>
+    </div>
+
+    <div class="featured-image">
+      <img id="featuredImg" src="images/pumpkin spice latte.jpg" alt="Pumpkin Spice Latte">
+    </div>
+  </div>
+</section>
+
+  <!-- ========== OUR STORY ========== -->
+  <section class="section" id="story">
+    <div class="container story">
+      <div class="story-image">
+        <img src="images/the story cropped.jpg" alt="Our story">
+      </div>
+
+      <div class="story-content">
+        <h2>Our story</h2>
+        <p>Soft Corner Coffee started with a simple idea: everyone deserves a place that feels like their own. In a city where life can feel busy and everything seems to move a little too fast, we wanted to create somewhere you could slow down, take a breath, and enjoy the moment.</p>
+        <a href="the-story.html" class="btn">Read More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ROAST LEVELS ========== -->
+<section class="section">
+  <div class="container roasts">
+
+    <a href="product.html?name=Light%20Roast&image=images/light%20roast%20coffee.jpg" class="roast-card">
+      <div class="roast-image">
+        <img src="images/light roast coffee.jpg" alt="Light roast coffee">
+      </div>
+      <span>light roast</span>
+    </a>
+
+    <a href="product.html?name=Medium%20Roast&image=images/medium%20roast%20coffee.jpg" class="roast-card">
+      <div class="roast-image">
+        <img src="images/medium roast coffee.jpg" alt="Medium roast coffee">
+      </div>
+      <span>medium roast</span>
+    </a>
+
+    <a href="product.html?name=Medium-Dark%20Roast&image=images/medium-dark%20roast%20coffee.jpg" class="roast-card">
+      <div class="roast-image">
+        <img src="images/medium-dark roast coffee.jpg" alt="Medium-dark roast coffee">
+      </div>
+      <span>medium-dark roast</span>
+    </a>
+
+    <a href="product.html?name=Dark%20Roast&image=images/dark%20roast%20coffee.jpg" class="roast-card">
+      <div class="roast-image">
+        <img src="images/dark roast coffee.jpg" alt="Dark roast coffee">
+      </div>
+      <span>dark roast</span>
+    </a>
+
+  </div>
+</section>
+
+  <!-- ========== FIND US ========== -->
+  <section class="section" id="find-us">
+    <div class="container find-us">
+      <div class="find-us-image">
+        <img src="images/find us.jpg" alt="Find Us">
+      </div>
+
+      <div class="find-us-content">
+        <h2>Find us</h2>
+        <p><strong>Soft Corner Coffee</strong></p>
+        <p>123 Corner Street</p>
+        <p>Brooklyn, NY 11201</p>
+
+        <div class="hours">
+          <strong>Hours</strong>
+          <p>Mon–Fri 7 AM–7 PM</p>
+          <p>Sat–Sun 8 AM–6 PM</p>
+        </div>
+
+        <a href="#" class="btn">Get Directions</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="newsletter">
+        <h3>Join our newsletter</h3>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">→</button>
+        </form>
+        <small>By signing up, you agree to receive marketing emails from soft corner coffee. Unsubscribe anytime. Learn More</small>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="shop.html">Shop</a>
+        <a href="#">Rewards</a>
+        <a href="find-us.html">Find us</a>
+        <a href="the-story.html">About us</a>
+        <a href="menu.html">Menu</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Centre</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Press</a>
+        <a href="#">Your Privacy Choices</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Socials</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Tiktok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  const featuredItems = [
+    {
+      title: "Pumpkin Spice Latte",
+      desc: "Espresso, steamed milk, and house-made pumpkin spice come together with warm notes of cinnamon, nutmeg, and vanilla. Finished with a soft layer of foam for a cozy taste of fall.",
+      image: "images/pumpkin spice latte.jpg"
+    },
+    {
+      title: "Matcha Latte",
+      desc: "Smooth, vibrant matcha blended with creamy steamed milk for a naturally earthy flavor and a delicate touch of sweetness. Finished with a silky layer of foam for a balanced, comforting drink.",
+      image: "images/matcha latte.jpg"
+    },
+    {
+      title: "Brown Sugar Oat Latte",
+      desc: "Rich espresso combined with creamy oat milk and brown sugar for a smooth, naturally sweet flavor. Finished with a hint of caramel-like warmth for an easy, comforting sip.",
+      image: "images/brown sugar oat.jpg"
+    },
+    {
+      title: "Apple Cinnamon Tea",
+      desc: "A soothing blend of apple and warm cinnamon with a naturally sweet, fruity flavor. Steeped to bring out its comforting spice and finished with a smooth, cozy taste.",
+      image: "images/apple cinnamon tea.jpg"
+    }
+  ];
+
+  let currentIndex = 0;
+  let isAnimating = false;
+
+  const titleEl = document.getElementById('featuredTitle');
+  const descEl = document.getElementById('featuredDesc');
+  const imgEl = document.getElementById('featuredImg');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const viewItemBtn = document.getElementById('viewItemBtn');
+
+  function showItem(index) {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    titleEl.classList.add('featured-fade-out');
+    descEl.classList.add('featured-fade-out');
+    imgEl.classList.add('featured-fade-out');
+
+    setTimeout(() => {
+      const item = featuredItems[index];
+      titleEl.textContent = item.title;
+      descEl.textContent = item.desc;
+      imgEl.src = item.image;
+      imgEl.alt = item.title;
+
+      titleEl.classList.remove('featured-fade-out');
+      descEl.classList.remove('featured-fade-out');
+      imgEl.classList.remove('featured-fade-out');
+
+      isAnimating = false;
+    }, 400);
+  }
+
+  function nextItem() {
+    currentIndex = (currentIndex + 1) % featuredItems.length;
+    showItem(currentIndex);
+  }
+
+  function prevItem() {
+    currentIndex = (currentIndex - 1 + featuredItems.length) % featuredItems.length;
+    showItem(currentIndex);
+  }
+
+  nextBtn.addEventListener('click', nextItem);
+  prevBtn.addEventListener('click', prevItem);
+
+  // When clicking "View this item"
+  viewItemBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const itemName = featuredItems[currentIndex].title;
+    // Go to menu page and pass the item name
+    window.location.href = `menu.html?item=${encodeURIComponent(itemName)}`;
+  });
+
+  // Auto rotate
+  setInterval(nextItem, 5500);
+</script>
+
+</body>
+</html>

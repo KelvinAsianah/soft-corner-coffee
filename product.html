@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>soft corner graphic tee – soft corner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header-light"> 
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/softcorner_logo.png" alt="Soft Corner">
+    </a>
+
+    <nav>
+      <a href="menu.html">Menu</a>
+      <a href="find-us.html">Find Us</a>
+      <a href="the-story.html">The story</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" class="cart-icon" title="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+  <!-- ========== PRODUCT DETAIL ========== -->
+<section class="product-detail">
+  <div class="container product-grid">
+    
+    <!-- Left: Large Image -->
+    <div class="product-main-image">
+      <img id="productImg" src="images/light roast coffee.jpg" alt="Product">
+    </div>
+
+    <!-- Right: Info -->
+    <div class="product-info">
+      <p class="product-category">Coffee Beans</p>
+      <h1 id="productTitle">Light Roast</h1>
+      <p class="product-description" id="productDesc">
+        A bright and flavorful light roast with delicate notes.
+      </p>
+
+      <div class="product-actions">
+        <div class="quantity">
+          <button class="qty-btn" id="qtyMinus">−</button>
+          <span id="qtyValue">1</span>
+          <button class="qty-btn" id="qtyPlus">+</button>
+        </div>
+        <button class="add-to-order" id="addToOrder">Add to Order | $18.00</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- ========== YOU MAY ALSO LIKE ========== -->
+  <section class="related-products">
+  <div class="container">
+    <h2>You may also like</h2>
+
+    <div class="related-grid">
+      <a href="product.html?name=soft%20corner%20tee&image=images/tee%20shirt.jpg&price=29.99&desc=A%20comfortable%20everyday%20tee%20with%20the%20Soft%20Corner%20logo." class="product-card">
+        <div class="product-image">
+          <img src="images/tee shirt.jpg" alt="soft corner tee">
+        </div>
+        <p>soft corner tee</p>
+      </a>
+
+      <a href="product.html?name=soft%20corner%20hat&image=images/hat.jpg&price=24.99&desc=A%20classic%20hat%20with%20embroidered%20Soft%20Corner%20logo." class="product-card">
+        <div class="product-image">
+          <img src="images/hat.jpg" alt="soft corner hat">
+        </div>
+        <p>soft corner hat</p>
+      </a>
+
+      <a href="product.html?name=soft%20corner%20tote&image=images/tote.jpg&price=22.99&desc=A%20sturdy%20canvas%20tote%20bag%20for%20everyday%20use." class="product-card">
+        <div class="product-image">
+          <img src="images/tote.jpg" alt="soft corner tote">
+        </div>
+        <p>soft corner tote</p>
+      </a>
+
+      <a href="product.html?name=soft%20corner%20graphic%20tee&image=images/graphic%20tee.jpg&price=34.99&desc=A%20statement%20piece%20featuring%20original%20Soft%20Corner%20artwork." class="product-card">
+        <div class="product-image">
+          <img src="images/graphic tee.jpg" alt="soft corner graphic tee">
+        </div>
+        <p>soft corner graphic tee</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="newsletter">
+        <h3>Join our newsletter</h3>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">→</button>
+        </form>
+        <small>By signing up, you agree to receive marketing emails from soft corner coffee. Unsubscribe anytime. Learn More</small>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="shop.html">Shop</a>
+        <a href="#">Rewards</a>
+        <a href="find-us.html">Find us</a>
+        <a href="the-story.html">About us</a>
+        <a href="menu.html">Menu</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Centre</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Press</a>
+        <a href="#">Your Privacy Choices</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Socials</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Tiktok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // Read product info from the URL
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name') || "soft corner graphic tee";
+  const image = params.get('image') || "images/soft corner graphic tee.jpg";
+  const price = parseFloat(params.get('price')) || 34.99;
+  const desc = params.get('desc') || "A statement piece featuring original Soft Corner artwork, made for everyday comfort and effortless style.";
+
+  // Update the page
+  document.getElementById('productTitle').textContent = name;
+  document.getElementById('productImg').src = image;
+  document.getElementById('productImg').alt = name;
+  document.getElementById('productDesc').textContent = desc;
+
+  // Quantity controls
+  let quantity = 1;
+  const qtyValue = document.getElementById('qtyValue');
+  const addToOrderBtn = document.getElementById('addToOrder');
+
+  function updatePrice() {
+    const total = (price * quantity).toFixed(2);
+    addToOrderBtn.textContent = `Add to Order | $${total}`;
+  }
+
+  updatePrice();
+
+  document.getElementById('qtyPlus').addEventListener('click', () => {
+    quantity++;
+    qtyValue.textContent = quantity;
+    updatePrice();
+  });
+
+  document.getElementById('qtyMinus').addEventListener('click', () => {
+    if (quantity > 1) {
+      quantity--;
+      qtyValue.textContent = quantity;
+      updatePrice();
+    }
+  });
+
+  // Add to cart and go to cart page
+  addToOrderBtn.addEventListener('click', () => {
+    let cart = JSON.parse(localStorage.getItem('softCornerCart')) || [];
+
+    cart.push({
+      id: Date.now(),
+      name: name,
+      price: price,
+      quantity: quantity,
+      image: image
+    });
+
+    localStorage.setItem('softCornerCart', JSON.stringify(cart));
+    window.location.href = "cart.html";
+  });
+</script>
+
+</body>
+</html>

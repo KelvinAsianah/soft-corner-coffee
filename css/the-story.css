@@ -1,0 +1,188 @@
+/* ===== THE STORY PAGE ===== */
+
+.header-light {
+  position: relative !important;
+  background: white;
+  color: #1a1a1a;
+  border-bottom: 1px solid #eee;
+  padding: 28px 0;
+  z-index: 100;
+}
+
+.header-light nav a {
+  color: #1a1a1a !important;
+}
+
+.header-light nav a::after {
+  background: #1a1a1a !important;
+}
+
+/* Intro section */
+.story-intro {
+  padding: 80px 0;
+}
+
+.story-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.story-intro-image .img-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #d9d9d9;
+  border-radius: 12px;
+}
+
+.story-intro-image img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+.story-intro-text h1 {
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.story-intro-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+/* ===== AUTO-SCROLLING MARQUEE ===== */
+.story-marquee {
+  overflow: hidden;
+  padding: 40px 0 80px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scroll 40s linear infinite;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  width: 460px;
+}
+
+.marquee-item img {
+  width: 100%;
+  height: 280px;         
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause on hover (optional) */
+.story-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mission section */
+.story-mission {
+  padding: 80px 0;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.mission-text h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.mission-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+    
+/* Mission image */
+.mission-image {
+  width: 100%;
+  max-width: 580px;
+}
+
+.mission-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+
+/* Process section */
+.story-process {
+  padding: 40px 0 100px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.process-image {
+  max-width: 580px;
+  width: 100%;
+}
+
+.process-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;     
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;;
+}
+
+.process-text h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.process-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .story-intro-grid,
+  .mission-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .marquee-item {
+    width: 280px;
+  }
+}

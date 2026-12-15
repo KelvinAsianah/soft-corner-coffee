@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart – soft corner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header-light">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/softcorner_logo.png" alt="Soft Corner">
+    </a>
+    <nav>
+      <a href="menu.html">Menu</a>
+      <a href="find-us.html">Find Us</a>
+      <a href="the-story.html">The story</a>
+      <a href="shop.html">Shop</a>
+      <a href="cart.html" class="cart-icon" title="Cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+  <!-- ========== CART ========== -->
+  <section class="cart-page">
+    <div class="container">
+      <h1>Your cart</h1>
+
+      <div id="cartItems">
+        <!-- Items will be added here by JavaScript -->
+        <div class="empty-cart" id="emptyCart">
+          <p>Your cart is empty</p>
+        </div>
+      </div>
+
+      <div class="cart-summary" id="cartSummary" style="display: none;">
+        <div class="cart-total">
+          <h2 id="cartTotal">$0.00</h2>
+          <p>Shipping & taxes calculated at checkout</p>
+        </div>
+        <button class="checkout-btn">Checkout</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="newsletter">
+        <h3>Join our newsletter</h3>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="Email address" required>
+          <button type="submit">→</button>
+        </form>
+        <small>By signing up, you agree to receive marketing emails from soft corner coffee. Unsubscribe anytime. Learn More</small>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="shop.html">Shop</a>
+        <a href="#">Rewards</a>
+        <a href="find-us.html">Find us</a>
+        <a href="the-story.html">About us</a>
+        <a href="menu.html">Menu</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Centre</a>
+        <a href="#">Shipping & Returns</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Press</a>
+        <a href="#">Your Privacy Choices</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Socials</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Tiktok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple cart using localStorage so it works across pages
+    let cart = JSON.parse(localStorage.getItem('softCornerCart')) || [];
+
+    const cartItemsContainer = document.getElementById('cartItems');
+    const emptyCart = document.getElementById('emptyCart');
+    const cartSummary = document.getElementById('cartSummary');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function renderCart() {
+      // Clear previous items (keep empty state)
+      const existingItems = cartItemsContainer.querySelectorAll('.cart-item');
+      existingItems.forEach(el => el.remove());
+
+      if (cart.length === 0) {
+        emptyCart.style.display = 'block';
+        cartSummary.style.display = 'none';
+        return;
+      }
+
+      emptyCart.style.display = 'none';
+      cartSummary.style.display = 'block';
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const lineTotal = item.price * item.quantity;
+        total += lineTotal;
+
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-image">
+            <img src="${item.image || 'images/placeholder.jpg'}" alt="${item.name}">
+          </div>
+          <div class="cart-item-details">
+            <h3>${item.name}</h3>
+            <div class="quantity">
+              <button class="qty-btn minus" data-index="${index}">−</button>
+              <span>${item.quantity}</span>
+              <button class="qty-btn plus" data-index="${index}">+</button>
+            </div>
+            <p class="item-total">Total : $${lineTotal.toFixed(2)}</p>
+            <button class="remove-btn" data-index="${index}">Remove</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(div);
+      });
+
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+
+      // Quantity buttons
+      document.querySelectorAll('.qty-btn.plus').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = btn.dataset.index;
+          cart[i].quantity++;
+          saveCart();
+          renderCart();
+        });
+      });
+
+      document.querySelectorAll('.qty-btn.minus').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = btn.dataset.index;
+          if (cart[i].quantity > 1) {
+            cart[i].quantity--;
+            saveCart();
+            renderCart();
+          }
+        });
+      });
+
+      // Remove buttons
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = btn.dataset.index;
+          cart.splice(i, 1);
+          saveCart();
+          renderCart();
+        });
+      });
+    }
+
+    function saveCart() {
+      localStorage.setItem('softCornerCart', JSON.stringify(cart));
+    }
+
+    // Initial render
+    renderCart();
+  </script>
+
+</body>
+</html>
