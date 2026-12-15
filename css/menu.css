@@ -1,35 +1,48 @@
 /* ===== MENU PAGE SPECIFIC STYLES ===== */
-/* Force menu page header to match homepage height */
+/* ===== Force nav alignment on menu page ===== */
 .header-light .header-inner {
-  height: 32px;
+  display: flex;
   align-items: center;
+  height: 32px;
+}
+
+.header-light .logo,
+.header-light .logo img {
+  height: 32px;
+  display: block;
 }
 
 .header-light nav {
-  height: 32px;
+  display: flex;
   align-items: center;
+  height: 32px;
+  gap: 36px;
 }
 
 .header-light nav a {
-  height: 32px;
   display: flex;
   align-items: center;
+  height: 32px;
   line-height: 1;
+  padding: 0;
 }
 
-.cart-icon {
-  height: 32px;
+.header-light .cart-icon {
   width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-left: 4px;
 }
 
-.cart-icon svg {
+.header-light .cart-icon svg {
   width: 22px;
   height: 22px;
   display: block;
+  margin: 0;
+  padding: 0;
 }
 /* Light header for white background pages */
 .header-light {
