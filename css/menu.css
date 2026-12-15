@@ -1,5 +1,36 @@
 /* ===== MENU PAGE SPECIFIC STYLES ===== */
+/* Force menu page header to match homepage height */
+.header-light .header-inner {
+  height: 32px;
+  align-items: center;
+}
 
+.header-light nav {
+  height: 32px;
+  align-items: center;
+}
+
+.header-light nav a {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.cart-icon {
+  height: 32px;
+  width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cart-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
 /* Light header for white background pages */
 .header-light {
   position: relative;
